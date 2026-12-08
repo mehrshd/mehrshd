@@ -208,9 +208,7 @@ Building maintainable applications and exploring software architecture.
 
 <br/><br/>
 
-<a href="https://github.com/mehrshd/messenger-kit-demo">SOURCE CODE</a>
-
-<a href="YOUR_GITHUB_REPOSITORY_URL">
+<a href="https://github.com/mehrshd/messenger-kit-demo">
   <img src="https://img.shields.io/badge/↗_SOURCE_CODE-39FF88?style=for-the-badge&logo=github&logoColor=39FF88&labelColor=10251A" />
 </a>
 

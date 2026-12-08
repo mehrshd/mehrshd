@@ -160,7 +160,7 @@ Building maintainable applications and exploring software architecture.
 
 <br/><br/>
 
-<a href="YOUR_GITHUB_REPOSITORY_URL">
+<a href="https://github.com/mehrshd/messenger-api-v1.2">
   <img src="https://img.shields.io/badge/↗_SOURCE_CODE-39FF88?style=for-the-badge&logo=github&logoColor=39FF88&labelColor=10251A" />
 </a>
 
@@ -176,11 +176,11 @@ Building maintainable applications and exploring software architecture.
 
 <br/><br/>
 
-<b><code>messenger-kit-demo</code></b>
+<b><code>messenger-kit-showcase</code></b>
 
 <br/><br/>
 
-<sub>Frontend Integration Demo</sub>
+<sub>Frontend Integration showcase</sub>
 
 <br/><br/>
 
@@ -208,7 +208,7 @@ Building maintainable applications and exploring software architecture.
 
 <br/><br/>
 
-<a href="https://github.com/mehrshd/messenger-kit-demo">
+<a href="https://github.com/mehrshd/messenger-kit-showcase">
   <img src="https://img.shields.io/badge/↗_SOURCE_CODE-39FF88?style=for-the-badge&logo=github&logoColor=39FF88&labelColor=10251A" />
 </a>
 

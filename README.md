@@ -19,7 +19,7 @@ Break it. Understand it. Rebuild it. Repeat.
 
 ---
 
-## 01 / About Me
+## About Me
 
 I'm a **Software Developer** focused on <img src="https://img.shields.io/badge/Frontend%20Engineering-181818?style=flat-square&logo=react&logoColor=BBBBBB" /> and <img src="https://img.shields.io/badge/Backend%20Development-181818?style=flat-square&logo=nodedotjs&logoColor=BBBBBB" />.
 
@@ -29,7 +29,7 @@ My interests include <img src="https://img.shields.io/badge/Software%20Architect
 
 My approach is practical: learn by building, understand before implementing, and prioritize maintainability over unnecessary complexity.
 
-## 02 / Technical Skills
+## Technical Skills
 
 **Frontend Engineering**
 
@@ -76,7 +76,7 @@ My approach is practical: learn by building, understand before implementing, and
 
 ---
 
-## 03 / Selected Projects
+## Selected Projects
 
 <div align="center">
 
@@ -217,7 +217,7 @@ A React application demonstrating how messaging functionality can be integrated 
 
 ---
 
-## 04 / Current Focus
+## Current Focus
 
 <div align="center">
 <img src="https://img.shields.io/badge/BACKEND%20ENGINEERING-181818?style=flat-square" />
@@ -235,7 +235,7 @@ $ cat current-focus.log
 [EXPLORING]   WebSockets & Data Streaming
 ```
 
-## 05 / Engineering Approach
+## Engineering Approach
 
 - **Understand before implementing** — Explore existing systems before making changes.
 - **Keep architecture clear** — Prefer maintainable solutions over unnecessary abstraction.

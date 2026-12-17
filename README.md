@@ -14,8 +14,7 @@
 
 <br/><br/>
 
-Building practical software, reusable tools and maintainable systems.
-
+Break it. Understand it. Rebuild it. Repeat.
 </div>
 
 ---

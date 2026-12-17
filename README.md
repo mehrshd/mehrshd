@@ -33,8 +33,12 @@ My approach is practical: learn by building, understand before implementing, and
 
 **Frontend Engineering**
 
-<div>
-<img src="https://skillicons.dev/icons?i=react,ts,js,html,css&theme=dark&bg=0D0D0D" height="42" />
+<div align="left">
+<a href="https://react.dev"><img src="https://img.shields.io/badge/React-000000?style=for-the-badge&logo=react&logoColor=61DAFB" /></a>
+<a href="https://www.typescriptlang.org"><img src="https://img.shields.io/badge/TypeScript-000000?style=for-the-badge&logo=typescript&logoColor=3178C6" /></a>
+<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img src="https://img.shields.io/badge/JavaScript-000000?style=for-the-badge&logo=javascript&logoColor=F7DF1E" /></a>
+<a href="https://developer.mozilla.org/en-US/docs/Web/HTML"><img src="https://img.shields.io/badge/HTML5-000000?style=for-the-badge&logo=html5&logoColor=E34F26" /></a>
+<a href="https://developer.mozilla.org/en-US/docs/Web/CSS"><img src="https://img.shields.io/badge/CSS3-000000?style=for-the-badge&logo=css3&logoColor=1572B6" /></a>
 </div>
 
 - **React** — Component architecture, custom hooks, state management and API integration.
@@ -43,8 +47,10 @@ My approach is practical: learn by building, understand before implementing, and
 
 **Backend Development**
 
-<div>
-<img src="https://skillicons.dev/icons?i=nodejs,express,nestjs&theme=dark&bg=0D0D0D" height="42" />
+<div align="left">
+<a href="https://nodejs.org"><img src="https://img.shields.io/badge/Node.js-000000?style=for-the-badge&logo=nodedotjs&logoColor=5FA04E" /></a>
+<a href="https://expressjs.com"><img src="https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=FFFFFF" /></a>
+<a href="https://nestjs.com"><img src="https://img.shields.io/badge/NestJS-000000?style=for-the-badge&logo=nestjs&logoColor=E0234E" /></a>
 </div>
 
 - **Node.js** — Server-side development and application logic.
@@ -53,8 +59,13 @@ My approach is practical: learn by building, understand before implementing, and
 
 **Databases & Developer Tools**
 
-<div>
-<img src="https://skillicons.dev/icons?i=postgres,mongodb,mysql,git,github,vite&theme=dark&bg=0D0D0D" height="42" />
+<div align="left">
+<a href="https://www.postgresql.org"><img src="https://img.shields.io/badge/PostgreSQL-000000?style=for-the-badge&logo=postgresql&logoColor=4169E1" /></a>
+<a href="https://www.mongodb.com"><img src="https://img.shields.io/badge/MongoDB-000000?style=for-the-badge&logo=mongodb&logoColor=47A248" /></a>
+<a href="https://www.mysql.com"><img src="https://img.shields.io/badge/MySQL-000000?style=for-the-badge&logo=mysql&logoColor=4479A1" /></a>
+<a href="https://git-scm.com"><img src="https://img.shields.io/badge/Git-000000?style=for-the-badge&logo=git&logoColor=F05032" /></a>
+<a href="https://github.com"><img src="https://img.shields.io/badge/GitHub-000000?style=for-the-badge&logo=github&logoColor=FFFFFF" /></a>
+<a href="https://vite.dev"><img src="https://img.shields.io/badge/Vite-000000?style=for-the-badge&logo=vite&logoColor=646CFF" /></a>
 </div>
 
 - **PostgreSQL** — Relational database design and SQL.
@@ -90,7 +101,11 @@ A lightweight particle animation library that transforms text and images into in
 
 **Tech Stack**
 
-<img src="https://skillicons.dev/icons?i=ts,js,vite&theme=dark&bg=0D0D0D" height="34" />
+<div align="left">
+<a href="https://www.typescriptlang.org"><img src="https://img.shields.io/badge/TypeScript-000000?style=for-the-badge&logo=typescript&logoColor=3178C6" /></a>
+<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img src="https://img.shields.io/badge/JavaScript-000000?style=for-the-badge&logo=javascript&logoColor=F7DF1E" /></a>
+<a href="https://vite.dev"><img src="https://img.shields.io/badge/Vite-000000?style=for-the-badge&logo=vite&logoColor=646CFF" /></a>
+</div>
 
 `TypeScript` · `Canvas API` · `Custom Elements` · `Vite`
 
@@ -119,7 +134,11 @@ An npm package designed to simplify adding messaging capabilities to application
 
 **Tech Stack**
 
-<img src="https://skillicons.dev/icons?i=nodejs,express,ts&theme=dark&bg=0D0D0D" height="34" />
+<div align="left">
+<a href="https://nodejs.org"><img src="https://img.shields.io/badge/Node.js-000000?style=for-the-badge&logo=nodedotjs&logoColor=5FA04E" /></a>
+<a href="https://expressjs.com"><img src="https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=FFFFFF" /></a>
+<a href="https://www.typescriptlang.org"><img src="https://img.shields.io/badge/TypeScript-000000?style=for-the-badge&logo=typescript&logoColor=3178C6" /></a>
+</div>
 
 `Node.js` · `Express.js` · `TypeScript` · `npm`
 
@@ -149,7 +168,12 @@ A backend service providing the core infrastructure for user accounts, conversat
 
 **Tech Stack**
 
-<img src="https://skillicons.dev/icons?i=nodejs,express,mongodb,mysql&theme=dark&bg=0D0D0D" height="34" />
+<div align="left">
+<a href="https://nodejs.org"><img src="https://img.shields.io/badge/Node.js-000000?style=for-the-badge&logo=nodedotjs&logoColor=5FA04E" /></a>
+<a href="https://expressjs.com"><img src="https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=FFFFFF" /></a>
+<a href="https://www.mongodb.com"><img src="https://img.shields.io/badge/MongoDB-000000?style=for-the-badge&logo=mongodb&logoColor=47A248" /></a>
+<a href="https://www.mysql.com"><img src="https://img.shields.io/badge/MySQL-000000?style=for-the-badge&logo=mysql&logoColor=4479A1" /></a>
+</div>
 
 `Node.js` · `Express.js` · `MongoDB` · `MariaDB`
 
@@ -175,7 +199,12 @@ A React application demonstrating how messaging functionality can be integrated 
 
 **Tech Stack**
 
-<img src="https://skillicons.dev/icons?i=react,ts,vite,tailwind&theme=dark&bg=0D0D0D" height="34" />
+<div align="left">
+<a href="https://react.dev"><img src="https://img.shields.io/badge/React-000000?style=for-the-badge&logo=react&logoColor=61DAFB" /></a>
+<a href="https://www.typescriptlang.org"><img src="https://img.shields.io/badge/TypeScript-000000?style=for-the-badge&logo=typescript&logoColor=3178C6" /></a>
+<a href="https://vite.dev"><img src="https://img.shields.io/badge/Vite-000000?style=for-the-badge&logo=vite&logoColor=646CFF" /></a>
+<a href="https://tailwindcss.com"><img src="https://img.shields.io/badge/Tailwind CSS-000000?style=for-the-badge&logo=tailwindcss&logoColor=06B6D4" /></a>
+</div>
 
 `React` · `TypeScript` · `Tailwind CSS` · `Vite` · `React Query`
 

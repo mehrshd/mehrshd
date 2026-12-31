@@ -1,907 +1,451 @@
 <svg
   xmlns="http://www.w3.org/2000/svg"
   width="900"
-  height="900"
-  viewBox="0 0 900 900"
+  height="550"
+  viewBox="0 0 900 550"
   role="img"
   aria-labelledby="dashboard-title dashboard-description"
 >
   <title id="dashboard-title">ALOKI Engineering Dashboard</title>
 
   <desc id="dashboard-description">
-    A monochrome smoked-glass engineering dashboard
-    showing public GitHub activity, npm package statistics,
-    development timeline and recent repositories.
+    Minimal black engineering dashboard displaying GitHub statistics,
+    npm package metrics and recently active repositories.
   </desc>
 
-  <defs>
-    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity=".14"/>
-      <stop offset="35%" stop-color="#c4cbd4" stop-opacity=".045"/>
-      <stop offset="70%" stop-color="#ffffff" stop-opacity=".065"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity=".11"/>
-    </linearGradient>
-
-    <linearGradient id="glass-reflection" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity=".14"/>
-      <stop offset="30%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="65%" stop-color="#ffffff" stop-opacity=".015"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity=".09"/>
-    </linearGradient>
-
-    <radialGradient id="light-one">
-      <stop offset="0%" stop-color="#e5e9ef" stop-opacity=".24"/>
-      <stop offset="100%" stop-color="#e5e9ef" stop-opacity="0"/>
-    </radialGradient>
-
-    <radialGradient id="light-two">
-      <stop offset="0%" stop-color="#929eae" stop-opacity=".18"/>
-      <stop offset="100%" stop-color="#929eae" stop-opacity="0"/>
-    </radialGradient>
-
-    <filter
-      id="background-blur"
-      x="-50%" y="-50%"
-      width="200%" height="200%"
-    >
-      <feGaussianBlur stdDeviation="25"/>
-    </filter>
-
-    <pattern
-      id="grid"
-      width="35" height="35"
-      patternUnits="userSpaceOnUse"
-    >
-      <path
-        d="M 35 0 L 0 0 0 35"
-        fill="none"
-        stroke="#ffffff"
-        stroke-opacity=".045"
-        stroke-width=".7"
-      />
-    </pattern>
-
-    <linearGradient id="light-sweep" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity=".12"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-
-  
-
   <rect
-    x="1" y="1"
-    width="898" height="898"
-    rx="16"
-    fill="none"
-    stroke="#ffffff"
-    stroke-opacity=".16"
+    width="900"
+    height="550"
+    fill="#000000"
   />
 
+  <!-- Header -->
+
   <text
-    x="45" y="55"
-    fill="#ffffff"
+    x="48"
+    y="49"
+    fill="#eeeeee"
     font-size="22"
     font-family="monospace"
     font-weight="600"
-    letter-spacing="3"
+    letter-spacing="2"
   >ALOKI / ENGINEERING</text>
 
   <text
-    x="45" y="80"
-    fill="#888888"
-    font-size="11"
-    font-family="monospace"
-    letter-spacing="2"
-  >ALWAYS LISTEN · OBSERVE · KEEP INDEPENDENT</text>
-
-  <text
-    x="855" y="55"
-    text-anchor="end"
-    fill="#aaaaaa"
+    x="48"
+    y="72"
+    fill="#666666"
     font-size="10"
     font-family="monospace"
     letter-spacing="1"
+  >ALWAYS LISTEN · OBSERVE · KEEP INDEPENDENT</text>
+
+  <text
+    x="850"
+    y="49"
+    fill="#999999"
+    font-size="10"
+    text-anchor="end"
+    font-family="monospace"
   >PUBLIC DATA</text>
 
+  <path
+    d="M 48 91 H 850"
+    stroke="#292929"
+    stroke-width="1"
+  />
+
+  <!-- Main metrics -->
+
   
     <g>
-      <rect
-        x="40" y="110"
-        width="390" height="110"
-        rx="14"
-        fill="url(#glass)"
-        stroke="#ffffff"
-        stroke-opacity=".24"
-        stroke-width="1"
-      />
-
-      <rect
-        x="41" y="111"
-        width="388" height="108"
-        rx="13"
-        fill="url(#glass-reflection)"
-        opacity=".7"
-      />
-
-      <path
-        d="M 58 111 H 412"
-        stroke="#ffffff"
-        stroke-opacity=".42"
-        stroke-width="1"
-      />
-
-      <path
-        d="M 42 128 V 202"
-        stroke="#ffffff"
-        stroke-opacity=".10"
-      />
-
       <text
-        x="60" y="137"
-        fill="#c4c4c4"
-        font-size="11"
+        x="48"
+        y="124"
+        fill="#999999"
+        font-size="10"
         font-family="monospace"
-        letter-spacing="2"
+        letter-spacing="1.2"
       >PUBLIC REPOSITORIES</text>
 
-      
-    <text x="65" y="175" fill="#ffffff" font-size="35" font-family="monospace">7</text>
-    <text x="65" y="198" fill="#999999" font-size="11" font-family="monospace">Non-fork repositories</text>
-  
+      <text
+        x="48"
+        y="169"
+        fill="#eeeeee"
+        font-size="34"
+        font-family="monospace"
+        font-weight="500"
+      >7</text>
+
+      <text
+        x="48"
+        y="190"
+        fill="#666666"
+        font-size="9"
+        font-family="monospace"
+      >NON-FORK REPOSITORIES</text>
     </g>
   
 
   
     <g>
-      <rect
-        x="450" y="110"
-        width="410" height="110"
-        rx="14"
-        fill="url(#glass)"
-        stroke="#ffffff"
-        stroke-opacity=".24"
-        stroke-width="1"
-      />
-
-      <rect
-        x="451" y="111"
-        width="408" height="108"
-        rx="13"
-        fill="url(#glass-reflection)"
-        opacity=".7"
-      />
-
-      <path
-        d="M 468 111 H 842"
-        stroke="#ffffff"
-        stroke-opacity=".42"
-        stroke-width="1"
-      />
-
-      <path
-        d="M 452 128 V 202"
-        stroke="#ffffff"
-        stroke-opacity=".10"
-      />
-
       <text
-        x="470" y="137"
-        fill="#c4c4c4"
-        font-size="11"
+        x="262"
+        y="124"
+        fill="#999999"
+        font-size="10"
         font-family="monospace"
-        letter-spacing="2"
+        letter-spacing="1.2"
       >TOTAL STARS</text>
 
-      
-    <text x="475" y="175" fill="#ffffff" font-size="35" font-family="monospace">0</text>
-    <text x="475" y="198" fill="#999999" font-size="11" font-family="monospace">Across public repositories</text>
-  
+      <text
+        x="262"
+        y="169"
+        fill="#eeeeee"
+        font-size="34"
+        font-family="monospace"
+        font-weight="500"
+      >0</text>
+
+      <text
+        x="262"
+        y="190"
+        fill="#666666"
+        font-size="9"
+        font-family="monospace"
+      >ACROSS PUBLIC REPOSITORIES</text>
     </g>
   
 
   
     <g>
-      <rect
-        x="40" y="240"
-        width="820" height="115"
-        rx="14"
-        fill="url(#glass)"
-        stroke="#ffffff"
-        stroke-opacity=".24"
-        stroke-width="1"
-      />
-
-      <rect
-        x="41" y="241"
-        width="818" height="113"
-        rx="13"
-        fill="url(#glass-reflection)"
-        opacity=".7"
-      />
-
-      <path
-        d="M 58 241 H 842"
-        stroke="#ffffff"
-        stroke-opacity=".42"
-        stroke-width="1"
-      />
-
-      <path
-        d="M 42 258 V 337"
-        stroke="#ffffff"
-        stroke-opacity=".10"
-      />
+      <text
+        x="476"
+        y="124"
+        fill="#999999"
+        font-size="10"
+        font-family="monospace"
+        letter-spacing="1.2"
+      >PUSH COMMITS</text>
 
       <text
-        x="60" y="267"
-        fill="#c4c4c4"
-        font-size="11"
+        x="476"
+        y="169"
+        fill="#eeeeee"
+        font-size="34"
         font-family="monospace"
-        letter-spacing="2"
-      >PUBLIC ACTIVITY / LAST 30 DAYS</text>
+        font-weight="500"
+      >0</text>
 
-      
-    <text x="65" y="305" fill="#ffffff" font-size="30" font-family="monospace">0</text>
-    <text x="65" y="330" fill="#999999" font-size="10" font-family="monospace">PUSH COMMITS</text>
-
-    <text x="330" y="305" fill="#ffffff" font-size="30" font-family="monospace">16</text>
-    <text x="330" y="330" fill="#999999" font-size="10" font-family="monospace">PR EVENTS</text>
-
-    <text x="590" y="305" fill="#ffffff" font-size="30" font-family="monospace">0</text>
-    <text x="590" y="330" fill="#999999" font-size="10" font-family="monospace">ISSUE EVENTS</text>
-
-    <text x="835" y="342" fill="#777777" font-size="8" text-anchor="end" font-family="monospace">BASED ON RECENT PUBLIC EVENTS (MAX 100)</text>
-  
+      <text
+        x="476"
+        y="190"
+        fill="#666666"
+        font-size="9"
+        font-family="monospace"
+      >LAST 30 DAYS</text>
     </g>
   
 
   
     <g>
-      <rect
-        x="40" y="375"
-        width="820" height="145"
-        rx="14"
-        fill="url(#glass)"
-        stroke="#ffffff"
-        stroke-opacity=".24"
-        stroke-width="1"
-      />
-
-      <rect
-        x="41" y="376"
-        width="818" height="143"
-        rx="13"
-        fill="url(#glass-reflection)"
-        opacity=".7"
-      />
-
-      <path
-        d="M 58 376 H 842"
-        stroke="#ffffff"
-        stroke-opacity=".42"
-        stroke-width="1"
-      />
-
-      <path
-        d="M 42 393 V 502"
-        stroke="#ffffff"
-        stroke-opacity=".10"
-      />
-
       <text
-        x="60" y="402"
-        fill="#c4c4c4"
-        font-size="11"
-        font-family="monospace"
-        letter-spacing="2"
-      >NPM PACKAGE ECOSYSTEM</text>
-
-      
-    
-      <text
-        x="65" y="438"
-        fill="#eeeeee"
-        font-size="12"
-        font-family="monospace"
-      >MESSENGER KIT</text>
-
-      <text
-        x="65" y="466"
-        fill="#ffffff"
-        font-size="23"
-        font-family="monospace"
-      >v1.1.2</text>
-
-      <text
-        x="65" y="489"
+        x="690"
+        y="124"
         fill="#999999"
         font-size="10"
         font-family="monospace"
-      >188 DOWNLOADS / MONTH</text>
+        letter-spacing="1.2"
+      >NPM DOWNLOADS</text>
 
       <text
-        x="65" y="507"
-        fill="#777777"
-        font-size="9"
-        font-family="monospace"
-      >PUBLISHED 2026-11-22</text>
-    
-      <text
-        x="475" y="438"
+        x="690"
+        y="169"
         fill="#eeeeee"
-        font-size="12"
+        font-size="34"
         font-family="monospace"
-      >MICRO-BOTS / CORE</text>
+        font-weight="500"
+      >578</text>
 
       <text
-        x="475" y="466"
-        fill="#ffffff"
-        font-size="23"
-        font-family="monospace"
-      >v1.1.1</text>
-
-      <text
-        x="475" y="489"
-        fill="#999999"
-        font-size="10"
-        font-family="monospace"
-      >390 DOWNLOADS / MONTH</text>
-
-      <text
-        x="475" y="507"
-        fill="#777777"
+        x="690"
+        y="190"
+        fill="#666666"
         font-size="9"
         font-family="monospace"
-      >PUBLISHED 2026-12-17</text>
-    
+      >LAST MONTH</text>
+    </g>
+  
 
-    <path
-      d="M 450 410 V 505"
-      stroke="#ffffff"
-      stroke-opacity=".12"
-    />
+  <path
+    d="M 238 108 V 195 M 452 108 V 195 M 666 108 V 195"
+    stroke="#292929"
+    stroke-width="1"
+  />
 
+  <!-- Activity summary -->
+
+  <text
+    x="48"
+    y="222"
+    fill="#999999"
+    font-size="10"
+    font-family="monospace"
+  >LAST 30 DAYS</text>
+
+  <text
+    x="180"
+    y="222"
+    fill="#666666"
+    font-size="10"
+    font-family="monospace"
+  >37 OBSERVED EVENTS</text>
+
+  <text
+    x="440"
+    y="222"
+    fill="#666666"
+    font-size="10"
+    font-family="monospace"
+  >16 PULL REQUESTS</text>
+
+  <text
+    x="670"
+    y="222"
+    fill="#666666"
+    font-size="10"
+    font-family="monospace"
+  >0 ISSUES</text>
+
+  <path
+    d="M 48 240 H 850"
+    stroke="#292929"
+    stroke-width="1"
+  />
+
+  <!-- npm packages -->
+
+  
     <text
-      x="835" y="402"
-      fill="#888888"
-      font-size="9"
-      text-anchor="end"
+      x="48"
+      y="263"
+      fill="#eeeeee"
+      font-size="12"
       font-family="monospace"
-    >COMBINED MONTHLY DOWNLOADS: 578</text>
-  
-    </g>
-  
+      letter-spacing="1.5"
+    >NPM PACKAGES</text>
 
-  
-    <g>
-      <rect
-        x="40" y="535"
-        width="820" height="150"
-        rx="14"
-        fill="url(#glass)"
-        stroke="#ffffff"
-        stroke-opacity=".24"
-        stroke-width="1"
-      />
-
-      <rect
-        x="41" y="536"
-        width="818" height="148"
-        rx="13"
-        fill="url(#glass-reflection)"
-        opacity=".7"
-      />
-
-      <path
-        d="M 58 536 H 842"
-        stroke="#ffffff"
-        stroke-opacity=".42"
-        stroke-width="1"
-      />
-
-      <path
-        d="M 42 553 V 667"
-        stroke="#ffffff"
-        stroke-opacity=".10"
-      />
-
-      <text
-        x="60" y="562"
-        fill="#c4c4c4"
-        font-size="11"
-        font-family="monospace"
-        letter-spacing="2"
-      >DEVELOPMENT TIMELINE / LAST 30 DAYS</text>
-
-      
     <text
-      x="835" y="560"
+      x="850"
+      y="263"
       fill="#999999"
-      font-size="9"
+      font-size="10"
       text-anchor="end"
       font-family="monospace"
-    >37 OBSERVED EVENTS · 7 ACTIVE DAYS</text>
+    >578 TOTAL DOWNLOADS / MONTH</text>
 
     <path
-      d="M 65 636 H 835"
-      stroke="#ffffff"
-      stroke-opacity=".18"
+      d="M 48 278 H 850"
+      stroke="#292929"
+      stroke-width="1"
     />
 
     
-      <rect
-        x="65" y="634"
-        width="14" height="2"
-        rx="2"
-        fill="#dce2e9"
-        fill-opacity=".18"
-      >
-        <title>2026-12-02: 0 public events</title>
-      </rect>
-    
-      <rect
-        x="90" y="632"
-        width="14" height="4"
-        rx="2"
-        fill="#dce2e9"
-        fill-opacity=".72"
-      >
-        <title>2026-12-03: 1 public events</title>
-      </rect>
-    
-      <rect
-        x="115" y="634"
-        width="14" height="2"
-        rx="2"
-        fill="#dce2e9"
-        fill-opacity=".18"
-      >
-        <title>2026-12-04: 0 public events</title>
-      </rect>
-    
-      <rect
-        x="140" y="634"
-        width="14" height="2"
-        rx="2"
-        fill="#dce2e9"
-        fill-opacity=".18"
-      >
-        <title>2026-12-05: 0 public events</title>
-      </rect>
-    
-      <rect
-        x="165" y="629.0526315789474"
-        width="14" height="6.947368421052631"
-        rx="2"
-        fill="#dce2e9"
-        fill-opacity=".72"
-      >
-        <title>2026-12-06: 2 public events</title>
-      </rect>
-    
-      <rect
-        x="190" y="634"
-        width="14" height="2"
-        rx="2"
-        fill="#dce2e9"
-        fill-opacity=".18"
-      >
-        <title>2026-12-07: 0 public events</title>
-      </rect>
-    
-      <rect
-        x="215" y="629.0526315789474"
-        width="14" height="6.947368421052631"
-        rx="2"
-        fill="#dce2e9"
-        fill-opacity=".72"
-      >
-        <title>2026-12-08: 2 public events</title>
-      </rect>
-    
-      <rect
-        x="240" y="634"
-        width="14" height="2"
-        rx="2"
-        fill="#dce2e9"
-        fill-opacity=".18"
-      >
-        <title>2026-12-09: 0 public events</title>
-      </rect>
-    
-      <rect
-        x="265" y="634"
-        width="14" height="2"
-        rx="2"
-        fill="#dce2e9"
-        fill-opacity=".18"
-      >
-        <title>2026-12-10: 0 public events</title>
-      </rect>
-    
-      <rect
-        x="290" y="634"
-        width="14" height="2"
-        rx="2"
-        fill="#dce2e9"
-        fill-opacity=".18"
-      >
-        <title>2026-12-11: 0 public events</title>
-      </rect>
-    
-      <rect
-        x="315" y="634"
-        width="14" height="2"
-        rx="2"
-        fill="#dce2e9"
-        fill-opacity=".18"
-      >
-        <title>2026-12-12: 0 public events</title>
-      </rect>
-    
-      <rect
-        x="340" y="634"
-        width="14" height="2"
-        rx="2"
-        fill="#dce2e9"
-        fill-opacity=".18"
-      >
-        <title>2026-12-13: 0 public events</title>
-      </rect>
-    
-      <rect
-        x="365" y="634"
-        width="14" height="2"
-        rx="2"
-        fill="#dce2e9"
-        fill-opacity=".18"
-      >
-        <title>2026-12-14: 0 public events</title>
-      </rect>
-    
-      <rect
-        x="390" y="634"
-        width="14" height="2"
-        rx="2"
-        fill="#dce2e9"
-        fill-opacity=".18"
-      >
-        <title>2026-12-15: 0 public events</title>
-      </rect>
-    
-      <rect
-        x="415" y="615.1578947368421"
-        width="14" height="20.842105263157894"
-        rx="2"
-        fill="#dce2e9"
-        fill-opacity=".72"
-      >
-        <title>2026-12-16: 6 public events</title>
-      </rect>
-    
-      <rect
-        x="440" y="570"
-        width="14" height="66"
-        rx="2"
-        fill="#dce2e9"
-        fill-opacity=".72"
-      >
-        <title>2026-12-17: 19 public events</title>
-      </rect>
-    
-      <rect
-        x="465" y="632"
-        width="14" height="4"
-        rx="2"
-        fill="#dce2e9"
-        fill-opacity=".72"
-      >
-        <title>2026-12-18: 1 public events</title>
-      </rect>
-    
-      <rect
-        x="490" y="634"
-        width="14" height="2"
-        rx="2"
-        fill="#dce2e9"
-        fill-opacity=".18"
-      >
-        <title>2026-12-19: 0 public events</title>
-      </rect>
-    
-      <rect
-        x="515" y="634"
-        width="14" height="2"
-        rx="2"
-        fill="#dce2e9"
-        fill-opacity=".18"
-      >
-        <title>2026-12-20: 0 public events</title>
-      </rect>
-    
-      <rect
-        x="540" y="634"
-        width="14" height="2"
-        rx="2"
-        fill="#dce2e9"
-        fill-opacity=".18"
-      >
-        <title>2026-12-21: 0 public events</title>
-      </rect>
-    
-      <rect
-        x="565" y="634"
-        width="14" height="2"
-        rx="2"
-        fill="#dce2e9"
-        fill-opacity=".18"
-      >
-        <title>2026-12-22: 0 public events</title>
-      </rect>
-    
-      <rect
-        x="590" y="634"
-        width="14" height="2"
-        rx="2"
-        fill="#dce2e9"
-        fill-opacity=".18"
-      >
-        <title>2026-12-23: 0 public events</title>
-      </rect>
-    
-      <rect
-        x="615" y="634"
-        width="14" height="2"
-        rx="2"
-        fill="#dce2e9"
-        fill-opacity=".18"
-      >
-        <title>2026-12-24: 0 public events</title>
-      </rect>
-    
-      <rect
-        x="640" y="634"
-        width="14" height="2"
-        rx="2"
-        fill="#dce2e9"
-        fill-opacity=".18"
-      >
-        <title>2026-12-25: 0 public events</title>
-      </rect>
-    
-      <rect
-        x="665" y="634"
-        width="14" height="2"
-        rx="2"
-        fill="#dce2e9"
-        fill-opacity=".18"
-      >
-        <title>2026-12-26: 0 public events</title>
-      </rect>
-    
-      <rect
-        x="690" y="634"
-        width="14" height="2"
-        rx="2"
-        fill="#dce2e9"
-        fill-opacity=".18"
-      >
-        <title>2026-12-27: 0 public events</title>
-      </rect>
-    
-      <rect
-        x="715" y="634"
-        width="14" height="2"
-        rx="2"
-        fill="#dce2e9"
-        fill-opacity=".18"
-      >
-        <title>2026-12-28: 0 public events</title>
-      </rect>
-    
-      <rect
-        x="740" y="634"
-        width="14" height="2"
-        rx="2"
-        fill="#dce2e9"
-        fill-opacity=".18"
-      >
-        <title>2026-12-29: 0 public events</title>
-      </rect>
-    
-      <rect
-        x="765" y="634"
-        width="14" height="2"
-        rx="2"
-        fill="#dce2e9"
-        fill-opacity=".18"
-      >
-        <title>2026-12-30: 0 public events</title>
-      </rect>
-    
-      <rect
-        x="790" y="615.1578947368421"
-        width="14" height="20.842105263157894"
-        rx="2"
-        fill="#dce2e9"
-        fill-opacity=".72"
-      >
-        <title>2026-12-31: 6 public events</title>
-      </rect>
-    
-
-    <text
-      x="65" y="660"
-      fill="#888888"
-      font-size="9"
-      font-family="monospace"
-    >2026-12-02</text>
-
-    <text
-      x="835" y="660"
-      fill="#888888"
-      font-size="9"
-      text-anchor="end"
-      font-family="monospace"
-    >2026-12-31</text>
-  
-    </g>
-  
-
-  
-    <g>
-      <rect
-        x="40" y="700"
-        width="820" height="155"
-        rx="14"
-        fill="url(#glass)"
-        stroke="#ffffff"
-        stroke-opacity=".24"
-        stroke-width="1"
-      />
-
-      <rect
-        x="41" y="701"
-        width="818" height="153"
-        rx="13"
-        fill="url(#glass-reflection)"
-        opacity=".7"
-      />
-
-      <path
-        d="M 58 701 H 842"
-        stroke="#ffffff"
-        stroke-opacity=".42"
-        stroke-width="1"
-      />
-
-      <path
-        d="M 42 718 V 837"
-        stroke="#ffffff"
-        stroke-opacity=".10"
-      />
-
-      <text
-        x="60" y="727"
-        fill="#c4c4c4"
-        font-size="11"
-        font-family="monospace"
-        letter-spacing="2"
-      >RECENTLY ACTIVE PROJECTS</text>
-
-      
-    
+      <g>
         <text
-          x="65" y="755"
+          x="48"
+          y="306"
+          fill="#eeeeee"
+          font-size="12"
+          font-family="monospace"
+        >MESSENGER KIT</text>
+
+        <text
+          x="450"
+          y="306"
+          fill="#999999"
+          font-size="11"
+          font-family="monospace"
+        >v1.1.2</text>
+
+        <text
+          x="850"
+          y="306"
+          fill="#999999"
+          font-size="10"
+          text-anchor="end"
+          font-family="monospace"
+        >188 DOWNLOADS / MONTH</text>
+      </g>
+    
+    <path
+      d="M 48 322 H 850"
+      stroke="#292929"
+      stroke-width="1"
+    />
+  
+      <g>
+        <text
+          x="48"
+          y="344"
+          fill="#eeeeee"
+          font-size="12"
+          font-family="monospace"
+        >MICRO-BOTS / CORE</text>
+
+        <text
+          x="450"
+          y="344"
+          fill="#999999"
+          font-size="11"
+          font-family="monospace"
+        >v1.1.1</text>
+
+        <text
+          x="850"
+          y="344"
+          fill="#999999"
+          font-size="10"
+          text-anchor="end"
+          font-family="monospace"
+        >390 DOWNLOADS / MONTH</text>
+      </g>
+    
+  
+
+  <path
+    d="M 48 374 H 850"
+    stroke="#292929"
+    stroke-width="1"
+  />
+
+  <!-- Recent projects -->
+
+  
+    <text
+      x="48"
+      y="395"
+      fill="#eeeeee"
+      font-size="12"
+      font-family="monospace"
+      letter-spacing="1.5"
+    >RECENT PROJECTS</text>
+
+    <path
+      d="M 48 412 H 850"
+      stroke="#292929"
+      stroke-width="1"
+    />
+
+    
+      <g>
+        <text
+          x="48"
+          y="432"
           fill="#eeeeee"
           font-size="12"
           font-family="monospace"
         >mehrshd</text>
 
         <text
-          x="690" y="755"
-          fill="#888888"
-          font-size="11"
+          x="680"
+          y="432"
+          fill="#666666"
+          font-size="10"
           text-anchor="end"
           font-family="monospace"
         >JavaScript</text>
 
         <text
-          x="835" y="755"
-          fill="#bbbbbb"
-          font-size="11"
+          x="850"
+          y="432"
+          fill="#999999"
+          font-size="10"
           text-anchor="end"
           font-family="monospace"
-        >0 stars</text>
-      
+        >0 STARS</text>
+      </g>
+    
+      <g>
         <text
-          x="65" y="782"
+          x="48"
+          y="460"
           fill="#eeeeee"
           font-size="12"
           font-family="monospace"
         >messenger-kit</text>
 
         <text
-          x="690" y="782"
-          fill="#888888"
-          font-size="11"
+          x="680"
+          y="460"
+          fill="#666666"
+          font-size="10"
           text-anchor="end"
           font-family="monospace"
         >TypeScript</text>
 
         <text
-          x="835" y="782"
-          fill="#bbbbbb"
-          font-size="11"
+          x="850"
+          y="460"
+          fill="#999999"
+          font-size="10"
           text-anchor="end"
           font-family="monospace"
-        >0 stars</text>
-      
+        >0 STARS</text>
+      </g>
+    
+      <g>
         <text
-          x="65" y="809"
+          x="48"
+          y="488"
           fill="#eeeeee"
           font-size="12"
           font-family="monospace"
         >micro-bots</text>
 
         <text
-          x="690" y="809"
-          fill="#888888"
-          font-size="11"
+          x="680"
+          y="488"
+          fill="#666666"
+          font-size="10"
           text-anchor="end"
           font-family="monospace"
         >TypeScript</text>
 
         <text
-          x="835" y="809"
-          fill="#bbbbbb"
-          font-size="11"
+          x="850"
+          y="488"
+          fill="#999999"
+          font-size="10"
           text-anchor="end"
           font-family="monospace"
-        >0 stars</text>
-      
-        <text
-          x="65" y="836"
-          fill="#eeeeee"
-          font-size="12"
-          font-family="monospace"
-        >messenger-kit-showcase</text>
-
-        <text
-          x="690" y="836"
-          fill="#888888"
-          font-size="11"
-          text-anchor="end"
-          font-family="monospace"
-        >JavaScript</text>
-
-        <text
-          x="835" y="836"
-          fill="#bbbbbb"
-          font-size="11"
-          text-anchor="end"
-          font-family="monospace"
-        >0 stars</text>
-      
+        >0 STARS</text>
+      </g>
+    
   
-    </g>
-  
+
+  <!-- Footer -->
+
+  <path
+    d="M 48 510 H 850"
+    stroke="#292929"
+    stroke-width="1"
+  />
 
   <text
-    x="45" y="878"
-    fill="#777777"
-    font-size="10"
+    x="48"
+    y="531"
+    fill="#666666"
+    font-size="9"
     font-family="monospace"
   >GENERATED 2026-12-31</text>
 
   <text
-    x="855" y="878"
-    fill="#777777"
-    font-size="10"
+    x="850"
+    y="531"
+    fill="#666666"
+    font-size="9"
     text-anchor="end"
     font-family="monospace"
   >ALOKI / 01</text>
-
 </svg>

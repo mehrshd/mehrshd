@@ -24,18 +24,28 @@ const NPM_PACKAGES = [
   },
 ];
 
+const COLORS = {
+  background: "#000000",
+  primary: "#eeeeee",
+  secondary: "#999999",
+  muted: "#666666",
+  divider: "#292929",
+};
+
 async function fetchJSON(url, headers = {}) {
   const response = await fetch(url, { headers });
 
   if (!response.ok) {
-    throw new Error(`Request failed (${response.status}): ${url}`);
+    throw new Error(
+      `Request failed (${response.status}): ${url}`
+    );
   }
 
   return response.json();
 }
 
 function escapeXML(value = "") {
-  return String(value).replace(/[<>&'"]/g, (char) => ({
+  return String(value ?? "").replace(/[<>&'"]/g, (char) => ({
     "<": "&lt;",
     ">": "&gt;",
     "&": "&amp;",
@@ -60,52 +70,17 @@ function formatNumber(value) {
   return new Intl.NumberFormat("en-US").format(value || 0);
 }
 
-function panel(x, y, width, height, title, content) {
-  return `
-    <g>
-      <rect
-        x="${x}" y="${y}"
-        width="${width}" height="${height}"
-        rx="14"
-        fill="url(#glass)"
-        stroke="#ffffff"
-        stroke-opacity=".24"
-        stroke-width="1"
-      />
+function truncate(value, maxLength = 32) {
+  const text = String(value || "");
 
-      <rect
-        x="${x + 1}" y="${y + 1}"
-        width="${width - 2}" height="${height - 2}"
-        rx="13"
-        fill="url(#glass-reflection)"
-        opacity=".7"
-      />
-
-      <path
-        d="M ${x + 18} ${y + 1} H ${x + width - 18}"
-        stroke="#ffffff"
-        stroke-opacity=".42"
-        stroke-width="1"
-      />
-
-      <path
-        d="M ${x + 2} ${y + 18} V ${y + height - 18}"
-        stroke="#ffffff"
-        stroke-opacity=".10"
-      />
-
-      <text
-        x="${x + 20}" y="${y + 27}"
-        fill="#c4c4c4"
-        font-size="11"
-        font-family="monospace"
-        letter-spacing="2"
-      >${escapeXML(title)}</text>
-
-      ${content}
-    </g>
-  `;
+  return text.length > maxLength
+    ? `${text.slice(0, maxLength - 1)}…`
+    : text;
 }
+
+/* ---------------------------------- */
+/* GitHub data                         */
+/* ---------------------------------- */
 
 async function getGitHubData() {
   const [repositories, events] = await Promise.all([
@@ -168,29 +143,7 @@ async function getGitHubData() {
         new Date(b.pushed_at || 0) -
         new Date(a.pushed_at || 0)
     )
-    .slice(0, 4);
-
-  // Daily distribution of the public events returned by GitHub.
-  const timeline = Array.from({ length: 30 }, (_, index) => {
-    const date = new Date(now - (29 - index) * 86400000);
-    return {
-      date: date.toISOString().slice(0, 10),
-      count: 0,
-    };
-  });
-
-  const timelineMap = new Map(
-    timeline.map((day, index) => [day.date, index])
-  );
-
-  for (const event of recentEvents) {
-    const date = event.created_at.slice(0, 10);
-    const index = timelineMap.get(date);
-
-    if (index !== undefined) {
-      timeline[index].count += 1;
-    }
-  }
+    .slice(0, 3);
 
   return {
     repositories: publicRepositories.length,
@@ -199,10 +152,13 @@ async function getGitHubData() {
     pullRequests,
     issues,
     recentEventsCount: recentEvents.length,
-    timeline,
     recentRepositories,
   };
 }
+
+/* ---------------------------------- */
+/* npm data                            */
+/* ---------------------------------- */
 
 async function getNpmPackageData() {
   return Promise.all(
@@ -220,415 +176,378 @@ async function getNpmPackageData() {
       ]);
 
       const latestVersion = metadata["dist-tags"]?.latest;
-      const latestPublished = latestVersion
-        ? metadata.time?.[latestVersion]
-        : null;
 
       return {
         name: pkg.name,
         label: pkg.label,
         version: latestVersion || "Unknown",
-        license:
-          metadata.license ||
-          metadata.versions?.[latestVersion]?.license ||
-          "Unknown",
         downloads: downloads?.downloads ?? null,
-        publishedAt: latestPublished || null,
         url: `https://www.npmjs.com/package/${pkg.name}`,
       };
     })
   );
 }
 
-function renderBackground() {
+/* ---------------------------------- */
+/* SVG rendering                       */
+/* ---------------------------------- */
+
+function renderMetric(x, label, value, detail) {
   return `
-    <rect width="900" height="900" fill="#08090b"/>
+    <g>
+      <text
+        x="${x}"
+        y="124"
+        fill="${COLORS.secondary}"
+        font-size="10"
+        font-family="monospace"
+        letter-spacing="1.2"
+      >${escapeXML(label)}</text>
 
-    <g filter="url(#background-blur)">
-      <ellipse
-        cx="180" cy="160" rx="190" ry="125"
-        fill="url(#light-one)"
-      />
+      <text
+        x="${x}"
+        y="169"
+        fill="${COLORS.primary}"
+        font-size="34"
+        font-family="monospace"
+        font-weight="500"
+      >${escapeXML(value)}</text>
 
-      <ellipse
-        cx="700" cy="380" rx="240" ry="160"
-        fill="url(#light-two)"
-      />
-
-      <ellipse
-        cx="450" cy="760" rx="280" ry="100"
-        fill="url(#light-one)"
-      />
-
-      <ellipse
-        cx="440" cy="80" rx="260" ry="65"
-        fill="url(#light-two)"
-      />
-    </g>
-
-    <rect width="900" height="900" fill="url(#grid)"/>
-
-    <g
-      fill="none"
-      stroke="#ffffff"
-      stroke-opacity=".075"
-      stroke-width="1"
-    >
-      <path d="M 0 180 L 270 0"/>
-      <path d="M 620 900 L 900 630"/>
-      <path d="M 0 730 L 300 900"/>
-      <path d="M 500 0 L 900 400"/>
-
-      <circle cx="760" cy="100" r="90"/>
-      <circle cx="760" cy="100" r="125"/>
-      <circle cx="120" cy="780" r="75"/>
-    </g>
-
-    <path
-      d="M 0 0 L 300 0 L 0 260 Z"
-      fill="url(#light-sweep)"
-      opacity=".35"
-    />
-
-    <g fill="#ffffff" opacity=".25">
-      <circle cx="45" cy="105" r="1.5"/>
-      <circle cx="855" cy="230" r="1.5"/>
-      <circle cx="450" cy="850" r="1.5"/>
-      <circle cx="830" cy="825" r="1.5"/>
+      <text
+        x="${x}"
+        y="190"
+        fill="${COLORS.muted}"
+        font-size="9"
+        font-family="monospace"
+      >${escapeXML(detail)}</text>
     </g>
   `;
 }
 
-function renderNpmPanel(packages) {
+function renderNpmSection(packages) {
   const totalDownloads = packages.reduce(
     (total, pkg) => total + (pkg.downloads ?? 0),
     0
   );
 
-  const columns = packages.map((pkg, index) => {
-    const x = index === 0 ? 65 : 475;
+  const rows = packages.map((pkg, index) => {
+    const y = 306 + index * 38;
 
     return `
-      <text
-        x="${x}" y="438"
-        fill="#eeeeee"
-        font-size="12"
-        font-family="monospace"
-      >${escapeXML(pkg.label)}</text>
+      <g>
+        <text
+          x="48"
+          y="${y}"
+          fill="${COLORS.primary}"
+          font-size="12"
+          font-family="monospace"
+        >${escapeXML(pkg.label)}</text>
 
-      <text
-        x="${x}" y="466"
-        fill="#ffffff"
-        font-size="23"
-        font-family="monospace"
-      >v${escapeXML(pkg.version)}</text>
+        <text
+          x="450"
+          y="${y}"
+          fill="${COLORS.secondary}"
+          font-size="11"
+          font-family="monospace"
+        >v${escapeXML(pkg.version)}</text>
 
-      <text
-        x="${x}" y="489"
-        fill="#999999"
-        font-size="10"
-        font-family="monospace"
-      >${pkg.downloads === null
-        ? "DOWNLOADS UNAVAILABLE"
-        : `${formatNumber(pkg.downloads)} DOWNLOADS / MONTH`}</text>
-
-      <text
-        x="${x}" y="507"
-        fill="#777777"
-        font-size="9"
-        font-family="monospace"
-      >PUBLISHED ${escapeXML(formatDate(pkg.publishedAt))}</text>
+        <text
+          x="850"
+          y="${y}"
+          fill="${COLORS.secondary}"
+          font-size="10"
+          text-anchor="end"
+          font-family="monospace"
+        >${pkg.downloads === null
+          ? "DOWNLOADS N/A"
+          : `${formatNumber(pkg.downloads)} DOWNLOADS / MONTH`}</text>
+      </g>
     `;
-  }).join("");
-
-  return panel(40, 375, 820, 145, "NPM PACKAGE ECOSYSTEM", `
-    ${columns}
-
+  }).join(`
     <path
-      d="M 450 410 V 505"
-      stroke="#ffffff"
-      stroke-opacity=".12"
+      d="M 48 322 H 850"
+      stroke="${COLORS.divider}"
+      stroke-width="1"
     />
+  `);
+
+  return `
+    <text
+      x="48"
+      y="263"
+      fill="${COLORS.primary}"
+      font-size="12"
+      font-family="monospace"
+      letter-spacing="1.5"
+    >NPM PACKAGES</text>
 
     <text
-      x="835" y="402"
-      fill="#888888"
-      font-size="9"
+      x="850"
+      y="263"
+      fill="${COLORS.secondary}"
+      font-size="10"
       text-anchor="end"
       font-family="monospace"
-    >COMBINED MONTHLY DOWNLOADS: ${formatNumber(totalDownloads)}</text>
-  `);
+    >${formatNumber(totalDownloads)} TOTAL DOWNLOADS / MONTH</text>
+
+    <path
+      d="M 48 278 H 850"
+      stroke="${COLORS.divider}"
+      stroke-width="1"
+    />
+
+    ${rows}
+  `;
 }
 
-function renderTimeline(timeline) {
-  const chartX = 65;
-  const chartY = 570;
-  const chartHeight = 66;
-  const barWidth = 14;
-  const gap = 11;
-
-  const maxCount = Math.max(
-    1,
-    ...timeline.map((day) => day.count)
-  );
-
-  const bars = timeline.map((day, index) => {
-    const height = day.count === 0
-      ? 2
-      : Math.max(4, (day.count / maxCount) * chartHeight);
-
-    const x = chartX + index * (barWidth + gap);
-    const y = chartY + chartHeight - height;
+function renderRecentProjects(repositories) {
+  const rows = repositories.map((repository, index) => {
+    const y = 432 + index * 28;
 
     return `
-      <rect
-        x="${x}" y="${y}"
-        width="${barWidth}" height="${height}"
-        rx="2"
-        fill="#dce2e9"
-        fill-opacity="${day.count === 0 ? ".18" : ".72"}"
-      >
-        <title>${escapeXML(day.date)}: ${day.count} public events</title>
-      </rect>
+      <g>
+        <text
+          x="48"
+          y="${y}"
+          fill="${COLORS.primary}"
+          font-size="12"
+          font-family="monospace"
+        >${escapeXML(truncate(repository.name, 42))}</text>
+
+        <text
+          x="680"
+          y="${y}"
+          fill="${COLORS.muted}"
+          font-size="10"
+          text-anchor="end"
+          font-family="monospace"
+        >${escapeXML(truncate(repository.language || "—", 16))}</text>
+
+        <text
+          x="850"
+          y="${y}"
+          fill="${COLORS.secondary}"
+          font-size="10"
+          text-anchor="end"
+          font-family="monospace"
+        >${formatNumber(repository.stargazers_count || 0)} STARS</text>
+      </g>
     `;
   }).join("");
 
-  const totalEvents = timeline.reduce(
-    (total, day) => total + day.count,
-    0
-  );
-
-  const activeDays = timeline.filter(
-    (day) => day.count > 0
-  ).length;
-
-  return panel(40, 535, 820, 150, "DEVELOPMENT TIMELINE / LAST 30 DAYS", `
+  return `
     <text
-      x="835" y="560"
-      fill="#999999"
-      font-size="9"
-      text-anchor="end"
+      x="48"
+      y="395"
+      fill="${COLORS.primary}"
+      font-size="12"
       font-family="monospace"
-    >${totalEvents} OBSERVED EVENTS · ${activeDays} ACTIVE DAYS</text>
+      letter-spacing="1.5"
+    >RECENT PROJECTS</text>
 
     <path
-      d="M 65 636 H 835"
-      stroke="#ffffff"
-      stroke-opacity=".18"
+      d="M 48 412 H 850"
+      stroke="${COLORS.divider}"
+      stroke-width="1"
     />
 
-    ${bars}
-
-    <text
-      x="65" y="660"
-      fill="#888888"
-      font-size="9"
-      font-family="monospace"
-    >${escapeXML(timeline[0]?.date || "")}</text>
-
-    <text
-      x="835" y="660"
-      fill="#888888"
-      font-size="9"
-      text-anchor="end"
-      font-family="monospace"
-    >${escapeXML(timeline.at(-1)?.date || "")}</text>
-  `);
+    ${rows || `
+      <text
+        x="48"
+        y="440"
+        fill="${COLORS.muted}"
+        font-size="11"
+        font-family="monospace"
+      >No public repositories found.</text>
+    `}
+  `;
 }
 
 function renderDashboard(data) {
-  const repositoryRows = data.recentRepositories
-    .map((repository, index) => {
-      const y = 755 + index * 27;
-
-      return `
-        <text
-          x="65" y="${y}"
-          fill="#eeeeee"
-          font-size="12"
-          font-family="monospace"
-        >${escapeXML(repository.name)}</text>
-
-        <text
-          x="690" y="${y}"
-          fill="#888888"
-          font-size="11"
-          text-anchor="end"
-          font-family="monospace"
-        >${escapeXML(repository.language || "—")}</text>
-
-        <text
-          x="835" y="${y}"
-          fill="#bbbbbb"
-          font-size="11"
-          text-anchor="end"
-          font-family="monospace"
-        >${repository.stargazers_count} stars</text>
-      `;
-    })
-    .join("");
+  const totalDownloads = data.npmPackages.reduce(
+    (total, pkg) => total + (pkg.downloads ?? 0),
+    0
+  );
 
   return `
 <svg
   xmlns="http://www.w3.org/2000/svg"
   width="900"
-  height="900"
-  viewBox="0 0 900 900"
+  height="550"
+  viewBox="0 0 900 550"
   role="img"
   aria-labelledby="dashboard-title dashboard-description"
 >
   <title id="dashboard-title">ALOKI Engineering Dashboard</title>
 
   <desc id="dashboard-description">
-    A monochrome smoked-glass engineering dashboard
-    showing public GitHub activity, npm package statistics,
-    development timeline and recent repositories.
+    Minimal black engineering dashboard displaying GitHub statistics,
+    npm package metrics and recently active repositories.
   </desc>
 
-  <defs>
-    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity=".14"/>
-      <stop offset="35%" stop-color="#c4cbd4" stop-opacity=".045"/>
-      <stop offset="70%" stop-color="#ffffff" stop-opacity=".065"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity=".11"/>
-    </linearGradient>
-
-    <linearGradient id="glass-reflection" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity=".14"/>
-      <stop offset="30%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="65%" stop-color="#ffffff" stop-opacity=".015"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity=".09"/>
-    </linearGradient>
-
-    <radialGradient id="light-one">
-      <stop offset="0%" stop-color="#e5e9ef" stop-opacity=".24"/>
-      <stop offset="100%" stop-color="#e5e9ef" stop-opacity="0"/>
-    </radialGradient>
-
-    <radialGradient id="light-two">
-      <stop offset="0%" stop-color="#929eae" stop-opacity=".18"/>
-      <stop offset="100%" stop-color="#929eae" stop-opacity="0"/>
-    </radialGradient>
-
-    <filter
-      id="background-blur"
-      x="-50%" y="-50%"
-      width="200%" height="200%"
-    >
-      <feGaussianBlur stdDeviation="25"/>
-    </filter>
-
-    <pattern
-      id="grid"
-      width="35" height="35"
-      patternUnits="userSpaceOnUse"
-    >
-      <path
-        d="M 35 0 L 0 0 0 35"
-        fill="none"
-        stroke="#ffffff"
-        stroke-opacity=".045"
-        stroke-width=".7"
-      />
-    </pattern>
-
-    <linearGradient id="light-sweep" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity=".12"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-
-  ${renderBackground()}
-
   <rect
-    x="1" y="1"
-    width="898" height="898"
-    rx="16"
-    fill="none"
-    stroke="#ffffff"
-    stroke-opacity=".16"
+    width="900"
+    height="550"
+    fill="${COLORS.background}"
   />
 
+  <!-- Header -->
+
   <text
-    x="45" y="55"
-    fill="#ffffff"
+    x="48"
+    y="49"
+    fill="${COLORS.primary}"
     font-size="22"
     font-family="monospace"
     font-weight="600"
-    letter-spacing="3"
+    letter-spacing="2"
   >ALOKI / ENGINEERING</text>
 
   <text
-    x="45" y="80"
-    fill="#888888"
-    font-size="11"
-    font-family="monospace"
-    letter-spacing="2"
-  >ALWAYS LISTEN · OBSERVE · KEEP INDEPENDENT</text>
-
-  <text
-    x="855" y="55"
-    text-anchor="end"
-    fill="#aaaaaa"
+    x="48"
+    y="72"
+    fill="${COLORS.muted}"
     font-size="10"
     font-family="monospace"
     letter-spacing="1"
-  >PUBLIC DATA</text>
-
-  ${panel(40, 110, 390, 110, "PUBLIC REPOSITORIES", `
-    <text x="65" y="175" fill="#ffffff" font-size="35" font-family="monospace">${data.repositories}</text>
-    <text x="65" y="198" fill="#999999" font-size="11" font-family="monospace">Non-fork repositories</text>
-  `)}
-
-  ${panel(450, 110, 410, 110, "TOTAL STARS", `
-    <text x="475" y="175" fill="#ffffff" font-size="35" font-family="monospace">${data.stars}</text>
-    <text x="475" y="198" fill="#999999" font-size="11" font-family="monospace">Across public repositories</text>
-  `)}
-
-  ${panel(40, 240, 820, 115, "PUBLIC ACTIVITY / LAST 30 DAYS", `
-    <text x="65" y="305" fill="#ffffff" font-size="30" font-family="monospace">${data.commits}</text>
-    <text x="65" y="330" fill="#999999" font-size="10" font-family="monospace">PUSH COMMITS</text>
-
-    <text x="330" y="305" fill="#ffffff" font-size="30" font-family="monospace">${data.pullRequests}</text>
-    <text x="330" y="330" fill="#999999" font-size="10" font-family="monospace">PR EVENTS</text>
-
-    <text x="590" y="305" fill="#ffffff" font-size="30" font-family="monospace">${data.issues}</text>
-    <text x="590" y="330" fill="#999999" font-size="10" font-family="monospace">ISSUE EVENTS</text>
-
-    <text x="835" y="342" fill="#777777" font-size="8" text-anchor="end" font-family="monospace">BASED ON RECENT PUBLIC EVENTS (MAX 100)</text>
-  `)}
-
-  ${renderNpmPanel(data.npmPackages)}
-
-  ${renderTimeline(data.timeline)}
-
-  ${panel(40, 700, 820, 155, "RECENTLY ACTIVE PROJECTS", `
-    ${repositoryRows || `
-      <text x="65" y="755" fill="#999999" font-size="12" font-family="monospace">
-        No public repositories found.
-      </text>
-    `}
-  `)}
+  >ALWAYS LISTEN · OBSERVE · KEEP INDEPENDENT</text>
 
   <text
-    x="45" y="878"
-    fill="#777777"
+    x="850"
+    y="49"
+    fill="${COLORS.secondary}"
     font-size="10"
+    text-anchor="end"
+    font-family="monospace"
+  >PUBLIC DATA</text>
+
+  <path
+    d="M 48 91 H 850"
+    stroke="${COLORS.divider}"
+    stroke-width="1"
+  />
+
+  <!-- Main metrics -->
+
+  ${renderMetric(
+    48,
+    "PUBLIC REPOSITORIES",
+    formatNumber(data.repositories),
+    "NON-FORK REPOSITORIES"
+  )}
+
+  ${renderMetric(
+    262,
+    "TOTAL STARS",
+    formatNumber(data.stars),
+    "ACROSS PUBLIC REPOSITORIES"
+  )}
+
+  ${renderMetric(
+    476,
+    "PUSH COMMITS",
+    formatNumber(data.commits),
+    "LAST 30 DAYS"
+  )}
+
+  ${renderMetric(
+    690,
+    "NPM DOWNLOADS",
+    formatNumber(totalDownloads),
+    "LAST MONTH"
+  )}
+
+  <path
+    d="M 238 108 V 195 M 452 108 V 195 M 666 108 V 195"
+    stroke="${COLORS.divider}"
+    stroke-width="1"
+  />
+
+  <!-- Activity summary -->
+
+  <text
+    x="48"
+    y="222"
+    fill="${COLORS.secondary}"
+    font-size="10"
+    font-family="monospace"
+  >LAST 30 DAYS</text>
+
+  <text
+    x="180"
+    y="222"
+    fill="${COLORS.muted}"
+    font-size="10"
+    font-family="monospace"
+  >${formatNumber(data.recentEventsCount)} OBSERVED EVENTS</text>
+
+  <text
+    x="440"
+    y="222"
+    fill="${COLORS.muted}"
+    font-size="10"
+    font-family="monospace"
+  >${formatNumber(data.pullRequests)} PULL REQUESTS</text>
+
+  <text
+    x="670"
+    y="222"
+    fill="${COLORS.muted}"
+    font-size="10"
+    font-family="monospace"
+  >${formatNumber(data.issues)} ISSUES</text>
+
+  <path
+    d="M 48 240 H 850"
+    stroke="${COLORS.divider}"
+    stroke-width="1"
+  />
+
+  <!-- npm packages -->
+
+  ${renderNpmSection(data.npmPackages)}
+
+  <path
+    d="M 48 374 H 850"
+    stroke="${COLORS.divider}"
+    stroke-width="1"
+  />
+
+  <!-- Recent projects -->
+
+  ${renderRecentProjects(data.recentRepositories)}
+
+  <!-- Footer -->
+
+  <path
+    d="M 48 510 H 850"
+    stroke="${COLORS.divider}"
+    stroke-width="1"
+  />
+
+  <text
+    x="48"
+    y="531"
+    fill="${COLORS.muted}"
+    font-size="9"
     font-family="monospace"
   >GENERATED ${formatDate(data.generatedAt)}</text>
 
   <text
-    x="855" y="878"
-    fill="#777777"
-    font-size="10"
+    x="850"
+    y="531"
+    fill="${COLORS.muted}"
+    font-size="9"
     text-anchor="end"
     font-family="monospace"
   >ALOKI / 01</text>
-
 </svg>
 `;
 }
+
+/* ---------------------------------- */
+/* Main                                */
+/* ---------------------------------- */
 
 async function main() {
   console.log("Fetching GitHub data...");
@@ -646,12 +565,18 @@ async function main() {
   const svg = renderDashboard(data);
 
   await fs.mkdir("assets", { recursive: true });
-  await fs.writeFile(OUTPUT, svg.trim() + "\n", "utf8");
 
-  console.log("Dashboard generated successfully.");
+  await fs.writeFile(
+    OUTPUT,
+    svg.trim() + "\n",
+    "utf8"
+  );
+
+  console.log("\nDashboard generated successfully.");
   console.log(`Output: ${OUTPUT}`);
 
   console.log("\nNPM packages:");
+
   for (const pkg of npmPackages) {
     console.log(
       `${pkg.name}: v${pkg.version} | ${pkg.downloads ?? "N/A"} downloads/month`

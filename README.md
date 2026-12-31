@@ -34,7 +34,7 @@ My approach is practical: learn by building, understand before implementing, and
 <div align="center">
 
 <img
-  src="https://raw.githubusercontent.com/mehrshd/mehrshd/feat/aloki-engineering-dashboard/assets/aloki-engineering-dashboard.svg?v=3"
+  src="./assets/aloki-engineering-dashboard.svg"
   alt="ALOKI Engineering Dashboard"
   width="100%"
 />

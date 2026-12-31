@@ -29,6 +29,18 @@ My interests include <img src="https://img.shields.io/badge/Software%20Architect
 
 My approach is practical: learn by building, understand before implementing, and prioritize maintainability over unnecessary complexity.
 
+## Engineering Dashboard
+
+<div align="center">
+
+<img src="./assets/aloki-engineering-dashboard.svg" alt="ALOKI Engineering Dashboard" width="100%" />
+
+<sub>Public GitHub activity · npm ecosystem · Development timeline</sub>
+
+</div>
+
+---
+
 ## Technical Skills
 
 **Frontend Engineering**

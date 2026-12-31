@@ -241,62 +241,7 @@ async function getNpmPackageData() {
 }
 
 function renderBackground() {
-  return `
-    <rect width="900" height="900" fill="#08090b"/>
-
-    <g filter="url(#background-blur)">
-      <ellipse
-        cx="180" cy="160" rx="190" ry="125"
-        fill="url(#light-one)"
-      />
-
-      <ellipse
-        cx="700" cy="380" rx="240" ry="160"
-        fill="url(#light-two)"
-      />
-
-      <ellipse
-        cx="450" cy="760" rx="280" ry="100"
-        fill="url(#light-one)"
-      />
-
-      <ellipse
-        cx="440" cy="80" rx="260" ry="65"
-        fill="url(#light-two)"
-      />
-    </g>
-
-    <rect width="900" height="900" fill="url(#grid)"/>
-
-    <g
-      fill="none"
-      stroke="#ffffff"
-      stroke-opacity=".075"
-      stroke-width="1"
-    >
-      <path d="M 0 180 L 270 0"/>
-      <path d="M 620 900 L 900 630"/>
-      <path d="M 0 730 L 300 900"/>
-      <path d="M 500 0 L 900 400"/>
-
-      <circle cx="760" cy="100" r="90"/>
-      <circle cx="760" cy="100" r="125"/>
-      <circle cx="120" cy="780" r="75"/>
-    </g>
-
-    <path
-      d="M 0 0 L 300 0 L 0 260 Z"
-      fill="url(#light-sweep)"
-      opacity=".35"
-    />
-
-    <g fill="#ffffff" opacity=".25">
-      <circle cx="45" cy="105" r="1.5"/>
-      <circle cx="855" cy="230" r="1.5"/>
-      <circle cx="450" cy="850" r="1.5"/>
-      <circle cx="830" cy="825" r="1.5"/>
-    </g>
-  `;
+  return "";
 }
 
 function renderNpmPanel(packages) {

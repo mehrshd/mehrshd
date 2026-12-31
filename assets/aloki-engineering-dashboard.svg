@@ -301,7 +301,7 @@
     <text x="65" y="305" fill="#ffffff" font-size="30" font-family="monospace">0</text>
     <text x="65" y="330" fill="#999999" font-size="10" font-family="monospace">PUSH COMMITS</text>
 
-    <text x="330" y="305" fill="#ffffff" font-size="30" font-family="monospace">14</text>
+    <text x="330" y="305" fill="#ffffff" font-size="30" font-family="monospace">16</text>
     <text x="330" y="330" fill="#999999" font-size="10" font-family="monospace">PR EVENTS</text>
 
     <text x="590" y="305" fill="#ffffff" font-size="30" font-family="monospace">0</text>
@@ -477,7 +477,7 @@
       font-size="9"
       text-anchor="end"
       font-family="monospace"
-    >35 OBSERVED EVENTS · 7 ACTIVE DAYS</text>
+    >37 OBSERVED EVENTS · 7 ACTIVE DAYS</text>
 
     <path
       d="M 65 636 H 835"
@@ -777,13 +777,13 @@
       </rect>
     
       <rect
-        x="790" y="622.1052631578947"
-        width="14" height="13.894736842105262"
+        x="790" y="615.1578947368421"
+        width="14" height="20.842105263157894"
         rx="2"
         fill="#dce2e9"
         fill-opacity=".72"
       >
-        <title>2026-12-31: 4 public events</title>
+        <title>2026-12-31: 6 public events</title>
       </rect>
     
 
@@ -853,7 +853,7 @@
           fill="#eeeeee"
           font-size="12"
           font-family="monospace"
-        >messenger-kit</text>
+        >mehrshd</text>
 
         <text
           x="690" y="755"
@@ -861,7 +861,7 @@
           font-size="11"
           text-anchor="end"
           font-family="monospace"
-        >TypeScript</text>
+        >JavaScript</text>
 
         <text
           x="835" y="755"
@@ -876,7 +876,7 @@
           fill="#eeeeee"
           font-size="12"
           font-family="monospace"
-        >mehrshd</text>
+        >messenger-kit</text>
 
         <text
           x="690" y="782"
@@ -884,7 +884,7 @@
           font-size="11"
           text-anchor="end"
           font-family="monospace"
-        >—</text>
+        >TypeScript</text>
 
         <text
           x="835" y="782"

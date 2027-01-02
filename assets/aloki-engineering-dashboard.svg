@@ -75,7 +75,7 @@
         font-size="34"
         font-family="monospace"
         font-weight="500"
-      >8</text>
+      >9</text>
 
       <text
         x="48"
@@ -165,7 +165,7 @@
         font-size="34"
         font-family="monospace"
         font-weight="500"
-      >629</text>
+      >645</text>
 
       <text
         x="690"
@@ -199,7 +199,7 @@
     fill="#666666"
     font-size="10"
     font-family="monospace"
-  >77 OBSERVED EVENTS</text>
+  >100 OBSERVED EVENTS</text>
 
   <text
     x="440"
@@ -242,7 +242,7 @@
       font-size="10"
       text-anchor="end"
       font-family="monospace"
-    >629 TOTAL DOWNLOADS / MONTH</text>
+    >645 TOTAL DOWNLOADS / MONTH</text>
 
     <path
       d="M 48 278 H 850"
@@ -275,7 +275,7 @@
           font-size="10"
           text-anchor="end"
           font-family="monospace"
-        >236 DOWNLOADS / MONTH</text>
+        >250 DOWNLOADS / MONTH</text>
       </g>
     
     <path
@@ -308,7 +308,7 @@
           font-size="10"
           text-anchor="end"
           font-family="monospace"
-        >393 DOWNLOADS / MONTH</text>
+        >395 DOWNLOADS / MONTH</text>
       </g>
     
   
@@ -345,7 +345,7 @@
           fill="#eeeeee"
           font-size="12"
           font-family="monospace"
-        >dboot</text>
+        >market-core-api</text>
 
         <text
           x="680"
@@ -401,7 +401,7 @@
           fill="#eeeeee"
           font-size="12"
           font-family="monospace"
-        >messenger-kit</text>
+        >dboot</text>
 
         <text
           x="680"
@@ -438,7 +438,7 @@
     fill="#666666"
     font-size="9"
     font-family="monospace"
-  >GENERATED 2027-01-01</text>
+  >GENERATED 2027-01-02</text>
 
   <text
     x="850"
